@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder & Scaler</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <div class="logo-container">
+                        <a href="#" id="home-link" class="logo">
+                            <i class="fas fa-utensils"></i>
+                            <span>Recipe Finder</span>
+                        </a>
+                    </div>
+                    <div class="nav-links">
+                        <a href="#" class="nav-item active" id="nav-home"><i class="fas fa-home"></i> Home</a>
+                        <a href="#" class="nav-item" id="nav-categories"><i class="fas fa-list"></i> Categories</a>
+                        <a href="#" class="nav-item" id="nav-random"><i class="fas fa-random"></i> Random</a>
+                        <a href="#" class="nav-item" id="nav-about"><i class="fas fa-info-circle"></i> About</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div class="hero-section">
+            <div class="container">
+                <h1>Find & Scale Recipes</h1>
+                <p class="hero-subtitle">Discover thousands of recipes and adjust servings to your needs</p>
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search for a recipe (e.g., Pasta, Chicken)">
+                    <button id="search-button"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="recipe-container">
+            <!-- Loading indicator -->
+            <div id="loading-indicator" class="hidden">
+                <div class="spinner"></div>
+                <p>Finding delicious recipes...</p>
+            </div>
+            
+            <!-- Categories section -->
+            <div id="categories-container" class="hidden">
+                <h2 class="section-title">Recipe Categories</h2>
+                <div id="categories-grid" class="categories-grid"></div>
+            </div>
+            
+            <!-- Welcome section -->
+            <div class="welcome-section">
+                <div class="featured-recipes">
+                    <h2 class="section-title">Popular Recipes</h2>
+                    <div id="featured-recipes-grid" class="recipes-grid">
+                        <!-- Featured recipes will be loaded here -->
+                        <div class="recipe-card skeleton"></div>
+                        <div class="recipe-card skeleton"></div>
+                        <div class="recipe-card skeleton"></div>
+                        <div class="recipe-card skeleton"></div>
+                    </div>
+                </div>
+                
+                <div class="popular-categories">
+                    <h2 class="section-title">Popular Categories</h2>
+                    <div class="categories-tags">
+                        <span class="category-tag" data-category="Pasta">Pasta</span>
+                        <span class="category-tag" data-category="Chicken">Chicken</span>
+                        <span class="category-tag" data-category="Vegetarian">Vegetarian</span>
+                        <span class="category-tag" data-category="Seafood">Seafood</span>
+                        <span class="category-tag" data-category="Dessert">Dessert</span>
+                        <span class="category-tag" data-category="Breakfast">Breakfast</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="recipe-details" class="hidden">
+            <div class="recipe-header">
+                <h2 id="recipe-name"></h2>
+                <div class="recipe-meta">
+                    <span id="recipe-area"><i class="fas fa-globe-americas"></i> <span id="area-value"></span></span>
+                    <span id="recipe-category"><i class="fas fa-tag"></i> <span id="category-value"></span></span>
+                    <span id="recipe-time"><i class="far fa-clock"></i> <span id="time-value"></span></span>
+                </div>
+            </div>
+            
+            <div class="recipe-image-container">
+                <img id="recipe-image" src="" alt="Recipe Image">
+            </div>
+            
+            <div class="recipe-description">
+                <p id="recipe-description-text"></p>
+            </div>
+
+            <div class="servings-control">
+                <label for="servings">Adjust servings:</label>
+                <div class="servings-buttons">
+                    <button id="decrease-servings"><i class="fas fa-minus"></i></button>
+                    <input type="number" id="servings" min="1" value="2">
+                    <button id="increase-servings"><i class="fas fa-plus"></i></button>
+                </div>
+            </div>
+
+            <div class="recipe-content">
+                <div class="ingredients-section">
+                    <h3><i class="fas fa-shopping-basket"></i> Ingredients</h3>
+                    <ul id="ingredients-list"></ul>
+                </div>
+                
+                <div class="instructions-section">
+                    <h3><i class="fas fa-list-ol"></i> Instructions</h3>
+                    <ol id="instructions-list"></ol>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Recipe Finder</h3>
+                    <p>Discover and scale recipes to your needs. Find the perfect meal for any occasion.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" id="footer-home">Home</a></li>
+                        <li><a href="#" id="footer-categories">Categories</a></li>
+                        <li><a href="#" id="footer-random">Random Recipe</a></li>
+                        <li><a href="#" id="footer-about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Recipe Finder. All rights reserved.</p>
+                <p class="api-credit">Powered by <a href="https://www.themealdb.com/api.php" target="_blank">TheMealDB API</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
